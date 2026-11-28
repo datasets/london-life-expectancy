@@ -267,5 +267,9 @@
       }
     }
   ],
-  "title": "London life expectancy"
+  "title": "London life expectancy",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-03-05"
+  }
 }

@@ -7,6 +7,8 @@ Local authorities based on boundaries as of 2010.
 England and Wales figures - non-resident deaths included.
 Figures given for 3 combined years to increase reliability at local levels.
 
+This is a frozen snapshot and is no longer updated: the London Datastore source (borough life expectancy to 2016–18) has not been revised since 2021.
+
 ## Data
 Dataset used for this scraping have been found on [Life Expectancy at Birth and at Age 65, Borough](https://data.london.gov.uk/dataset/life-expectancy-birth-and-age-65-borough).
  
