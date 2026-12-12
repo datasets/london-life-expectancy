@@ -1,0 +1,73 @@
+{
+  "title": "Life Expectancy in London Boroughs",
+  "description": "A boy born in Westminster can expect to live to 84, six years longer than one born in Barking and Dagenham. Life expectancy at birth and at 65 for men and women in every London borough, from 1991–93 to 2016–18, from the ONS via the London Datastore.",
+  "views": [
+    {
+      "name": "male-life-expectancy-by-borough",
+      "title": "Men in Westminster live six years longer than men in Barking and Dagenham",
+      "description": "Life expectancy at birth for boys, by London borough, 2016–18.",
+      "resources": [
+        "male-life-expectancy"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 620,
+        "transform": [
+          {
+            "filter": "substring(datum.Year,0,4) == '2018' && indexof([\"East Midlands\", \"East of England\", \"England\", \"London\", \"North East\", \"North West\", \"South East\", \"South West\", \"UK\", \"Wales\", \"West Midlands\", \"Yorkshire and The Humber\"], trim(datum['Local Authority'])) < 0"
+          },
+          {
+            "calculate": "toNumber(datum.Value)",
+            "as": "years"
+          },
+          {
+            "calculate": "trim(datum['Local Authority'])",
+            "as": "borough"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "borough",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "years",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                70,
+                86
+              ]
+            },
+            "axis": {
+              "title": "Life expectancy at birth, men (years)",
+              "grid": true
+            }
+          },
+          "tooltip": [
+            {
+              "field": "borough",
+              "type": "nominal",
+              "title": "Borough"
+            },
+            {
+              "field": "years",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Life expectancy (years)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

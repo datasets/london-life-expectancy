@@ -1,9 +1,14 @@
+import json
+import os
+
 from dataflows import Flow, load, dump_to_path, ResourceWrapper, PackageWrapper, unpivot
 
 
 def set_format_and_name(package: PackageWrapper):
 
-    package.pkg.descriptor['title'] = 'London life expectancy'
+    # Page title, description and charts live in scripts/page.json
+    with open(os.path.join(os.path.dirname(__file__), 'page.json')) as f:
+        package.pkg.descriptor.update(json.load(f))
     package.pkg.descriptor['name'] = 'life-expectancy'
 
     package.pkg.descriptor['licenses'] = [{
