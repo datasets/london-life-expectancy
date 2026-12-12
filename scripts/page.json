@@ -1,6 +1,6 @@
 {
   "title": "Life Expectancy in London Boroughs",
-  "description": "A boy born in Westminster can expect to live to 84, six years longer than one born in Barking and Dagenham. Life expectancy at birth and at 65 for men and women in every London borough, from 1991–93 to 2016–18, from the ONS via the London Datastore.",
+  "description": "A boy born in Westminster can expect to live to 84, six years longer than one born in Barking and Dagenham. Life expectancy at birth for men and women, and at 65, in every London borough, from 1991–93 to 2016–18, from the ONS via the London Datastore.",
   "views": [
     {
       "name": "male-life-expectancy-by-borough",
