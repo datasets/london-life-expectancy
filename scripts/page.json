@@ -66,8 +66,10 @@
           }
         ],
         "mark": {
-          "type": "bar",
-          "color": "#111827"
+          "type": "circle",
+          "color": "#111827",
+          "size": 90,
+          "opacity": 1
         },
         "encoding": {
           "y": {
@@ -82,14 +84,17 @@
             "field": "years",
             "type": "quantitative",
             "scale": {
+              "zero": false,
               "domain": [
-                70,
-                86
+                77,
+                85
               ]
             },
             "axis": {
               "title": "Life expectancy at birth, men (years)",
-              "grid": true
+              "grid": true,
+              "tickCount": 8,
+              "format": "d"
             }
           },
           "tooltip": [
