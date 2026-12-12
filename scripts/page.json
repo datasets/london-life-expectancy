@@ -15,14 +15,53 @@
         "height": 620,
         "transform": [
           {
-            "filter": "substring(datum.Year,0,4) == '2018' && indexof([\"East Midlands\", \"East of England\", \"England\", \"London\", \"North East\", \"North West\", \"South East\", \"South West\", \"UK\", \"Wales\", \"West Midlands\", \"Yorkshire and The Humber\"], trim(datum['Local Authority'])) < 0"
+            "filter": "indexof('' + datum.Year, '2018') >= 0"
+          },
+          {
+            "filter": {
+              "field": "Local Authority",
+              "oneOf": [
+                "Barking and Dagenham",
+                "Barnet",
+                "Bexley",
+                "Brent",
+                "Bromley",
+                "Camden",
+                "Croydon",
+                "Ealing",
+                "Enfield",
+                "Greenwich",
+                "Hackney",
+                "Hammersmith and Fulham",
+                "Haringey",
+                "Harrow",
+                "Havering",
+                "Hillingdon",
+                "Hounslow",
+                "Islington",
+                "Kensington and Chelsea",
+                "Kingston upon Thames",
+                "Lambeth",
+                "Lewisham",
+                "Merton",
+                "Newham",
+                "Redbridge",
+                "Richmond upon Thames",
+                "Southwark",
+                "Sutton",
+                "Tower Hamlets",
+                "Waltham Forest",
+                "Wandsworth",
+                "Westminster"
+              ]
+            }
           },
           {
             "calculate": "toNumber(datum.Value)",
             "as": "years"
           },
           {
-            "calculate": "trim(datum['Local Authority'])",
+            "calculate": "datum['Local Authority']",
             "as": "borough"
           }
         ],
