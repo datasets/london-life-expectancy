@@ -1,9 +1,14 @@
 {
   "licenses": [
     {
-      "name": "OGL",
-      "path": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "title": "UK Open Government Licence"
+      "name": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "title": "Open Government Licence v3.0 (Office for National Statistics figures)"
+    },
+    {
+      "name": "OGL-UK-2.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "title": "Open Government Licence v2.0 (older files from the London Datastore)"
     }
   ],
   "name": "life-expectancy",

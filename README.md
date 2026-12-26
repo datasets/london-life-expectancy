@@ -19,14 +19,6 @@ Three years are combined because yearly figures for one borough jump about. The 
 
 The newer file was last fetched on 26 December 2026. It is not on a timer: `python scripts/london-life-expectancy.py` (no extra packages needed) fetches the latest ONS edition.
 
-### License
+## Source and licence
 
-Open Government Licence
-
-> You are encouraged to use and re-use the Information that is available under this licence freely and flexibly, with only a few conditions.
-Using Information under this licence
->Use of copyright and database right material expressly made available under this licence (the 'Information') indicates your acceptance of the terms and conditions below.
-> The Licensor grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information subject to the conditions below.
-> This licence does not affect your freedom under fair dealing or fair use or any other copyright or database right exceptions and limitations.
-
-You may find further information [here](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+The newer figures come from the Office for National Statistics, whose pages say: "All content is available under the Open Government Licence v3.0, except where otherwise stated" ([Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)). The older files come from the London Datastore, whose [page for them](https://data.london.gov.uk/dataset/life-expectancy-at-birth-and-at-age-65-borough-23gm7) gives the licence as [Open Government Licence v2](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/). Both versions let you copy, publish, adapt and use the data, commercially or not, as long as you acknowledge the source.
