@@ -1,7 +1,4 @@
 {
-  "bytes": 127194,
-  "count_of_rows": 2332,
-  "hash": "3710018d2f257cb26480d292dd3a01b6",
   "licenses": [
     {
       "name": "OGL",
@@ -13,7 +10,55 @@
   "profile": "data-package",
   "resources": [
     {
-      "bytes": 56912,
+      "name": "life-expectancy-by-borough",
+      "path": "data/life-expectancy-by-borough.csv",
+      "title": "Life expectancy by borough, sex and age, 2001-03 to 2021-23",
+      "description": "Men and women, at birth and at 65, for 32 London boroughs, the English regions, England, Scotland and Wales, over three-year periods.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          {
+            "name": "Area code",
+            "type": "string"
+          },
+          {
+            "name": "Area",
+            "type": "string"
+          },
+          {
+            "name": "Sex",
+            "type": "string"
+          },
+          {
+            "name": "Age",
+            "type": "integer",
+            "description": "0 is at birth; 65 is at age 65"
+          },
+          {
+            "name": "Period",
+            "type": "string",
+            "description": "The three years the figures cover"
+          },
+          {
+            "name": "Life expectancy",
+            "type": "number",
+            "description": "Years a person of that age would live on average if death rates stayed as they were in the period"
+          },
+          {
+            "name": "Lower 95% limit",
+            "type": "number"
+          },
+          {
+            "name": "Upper 95% limit",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
       "dialect": {
         "caseSensitiveHeader": false,
         "delimiter": ",",
@@ -25,7 +70,6 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "c9e07820db1e96453a12e1f7f57490db",
       "name": "male-life-expectancy",
       "path": "data/male-life-expectancy.csv",
       "profile": "tabular-data-resource",
@@ -49,7 +93,8 @@
           {
             "format": "default",
             "name": "Year",
-            "type": "any"
+            "type": "any",
+            "description": "Last of the three years covered, written as 1 January: 2018-01-01 is 2016 to 2018"
           },
           {
             "format": "default",
@@ -60,10 +105,11 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "title": "Older series: men, at birth, 1991-93 to 2016-18",
+      "description": "As published in March 2021, in years. The ONS has since revised the figures for years after 2011; use the newer file from 2001-03."
     },
     {
-      "bytes": 56904,
       "dialect": {
         "caseSensitiveHeader": false,
         "delimiter": ",",
@@ -75,7 +121,6 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "7d8e4c4b764af2da7e5aff76799247eb",
       "name": "female-life-expectancy",
       "path": "data/female-life-expectancy.csv",
       "profile": "tabular-data-resource",
@@ -99,7 +144,8 @@
           {
             "format": "default",
             "name": "Year",
-            "type": "any"
+            "type": "any",
+            "description": "Last of the three years covered, written as 1 January: 2018-01-01 is 2016 to 2018"
           },
           {
             "format": "default",
@@ -110,10 +156,11 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "title": "Older series: women, at birth, 1991-93 to 2016-18",
+      "description": "As published in March 2021, in years. The ONS has since revised the figures for years after 2011; use the newer file from 2001-03."
     },
     {
-      "bytes": 13378,
       "dialect": {
         "caseSensitiveHeader": false,
         "delimiter": ",",
@@ -125,7 +172,6 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "543dd1eab88801b4903189552ec9acae",
       "name": "life-expectancy-at-65",
       "path": "data/life-expectancy-at-65.csv",
       "profile": "tabular-data-resource",
@@ -264,22 +310,24 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "title": "Older series: men only, at 65, 2000-02 to 2016-18",
+      "description": "As published in March 2021: further years a man aged 65 could expect to live. Women at 65 are in the newer file."
     }
   ],
   "title": "Life Expectancy in London Boroughs",
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2026-03-05"
+    "snapshot": "2026-12-26"
   },
-  "description": "A boy born in Westminster can expect to live to 84, six years longer than one born in Barking and Dagenham. Life expectancy at birth for men and women, and at 65, in every London borough, from 1991–93 to 2016–18, from the ONS via the London Datastore.",
+  "description": "On 2021–23 death rates, a boy born in Richmond upon Thames would live to 82, five years longer than one born in Barking and Dagenham. Life expectancy for men and women, at birth and at 65, in London's 32 boroughs, from the Office for National Statistics; figures at birth go back to 1991–93.",
   "views": [
     {
       "name": "male-life-expectancy-by-borough",
-      "title": "Men in Westminster live six years longer than men in Barking and Dagenham",
-      "description": "Life expectancy at birth for boys, by London borough, 2016–18.",
+      "title": "Boys in Richmond can expect five more years of life than boys in Barking and Dagenham",
+      "description": "Life expectancy at birth for boys, by London borough, 2021–23.",
       "resources": [
-        "male-life-expectancy"
+        "life-expectancy-by-borough"
       ],
       "specType": "vega-lite",
       "spec": {
@@ -287,53 +335,14 @@
         "height": 620,
         "transform": [
           {
-            "filter": "indexof('' + datum.Year, '2018') >= 0"
+            "filter": "datum.Sex == 'Male' && toNumber(datum.Age) == 0 && datum.Period == '2021-2023' && substring(datum['Area code'], 0, 3) == 'E09'"
           },
           {
-            "filter": {
-              "field": "Local Authority",
-              "oneOf": [
-                "Barking and Dagenham",
-                "Barnet",
-                "Bexley",
-                "Brent",
-                "Bromley",
-                "Camden",
-                "Croydon",
-                "Ealing",
-                "Enfield",
-                "Greenwich",
-                "Hackney",
-                "Hammersmith and Fulham",
-                "Haringey",
-                "Harrow",
-                "Havering",
-                "Hillingdon",
-                "Hounslow",
-                "Islington",
-                "Kensington and Chelsea",
-                "Kingston upon Thames",
-                "Lambeth",
-                "Lewisham",
-                "Merton",
-                "Newham",
-                "Redbridge",
-                "Richmond upon Thames",
-                "Southwark",
-                "Sutton",
-                "Tower Hamlets",
-                "Waltham Forest",
-                "Wandsworth",
-                "Westminster"
-              ]
-            }
-          },
-          {
-            "calculate": "toNumber(datum.Value)",
+            "calculate": "toNumber(datum['Life expectancy'])",
             "as": "years"
           },
           {
-            "calculate": "datum['Local Authority']",
+            "calculate": "datum.Area",
             "as": "borough"
           }
         ],
@@ -358,8 +367,8 @@
             "scale": {
               "zero": false,
               "domain": [
-                77,
-                85
+                76,
+                84
               ]
             },
             "axis": {
@@ -384,6 +393,16 @@
           ]
         }
       }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, Life expectancy for local areas of Great Britain, 2001 to 2003 and 2021 to 2023",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthandlifeexpectancies/datasets/lifeexpectancyforlocalareasofgreatbritain"
+    },
+    {
+      "title": "London Datastore, life expectancy at birth and at age 65 by borough (older series)",
+      "path": "https://data.london.gov.uk/download/life-expectancy-birth-and-age-65-borough/b37eea33-4f3b-4c54-8590-4b68ba241165/life-expectancy-birth-over65-borough.xls"
     }
   ]
 }

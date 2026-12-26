@@ -1,1 +1,1 @@
-dataflows==0.5.7
+# scripts/london-life-expectancy.py uses the Python standard library only
